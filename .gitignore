@@ -1,0 +1,4 @@
+~$*
+*.tmp
+.claude/
+tools/tmp/

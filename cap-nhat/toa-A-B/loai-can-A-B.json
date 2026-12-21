@@ -1,0 +1,13 @@
+{
+  "_huong_dan": "Dien pn (vd \"3PN\"), dt (dien tich thong thuy, so) va layout (duong dan anh, vd \"assets/layout/A-B.jpg\") cho tung loai can. Loai nao de trong thi trang van chay nhung chua hien layout. Sau do chay mo-toa-A-B.py.",
+  "A":   {"pn": null, "dt": null, "layout": null},
+  "A4":  {"pn": null, "dt": null, "layout": null},
+  "A4(c)": {"pn": null, "dt": null, "layout": null},
+  "A5":  {"pn": null, "dt": null, "layout": null},
+  "B":   {"pn": null, "dt": null, "layout": null},
+  "C":   {"pn": null, "dt": null, "layout": null},
+  "C1":  {"pn": null, "dt": null, "layout": null},
+  "D3":  {"pn": null, "dt": null, "layout": null},
+  "D4":  {"pn": null, "dt": null, "layout": null},
+  "E":   {"pn": null, "dt": null, "layout": null}
+}

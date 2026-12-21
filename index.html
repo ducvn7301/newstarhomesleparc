@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Le Parc Place – Chọn căn hộ 3D</title>
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="style.css?v=22">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+<div id="map"></div>
+
+<header id="top">
+  <img src="assets/logo.png" alt="Logo" class="logo">
+  <div class="title"><b>Le Parc Place</b><span>ParkCity Hà Nội</span></div>
+</header>
+
+<button id="exitview" hidden>← Thoát view ban công</button>
+<div id="toast" hidden></div>
+<div id="tip" hidden></div>
+<div id="hint">Kéo chuột trái: xoay · Kéo chuột phải: di chuyển · Lăn chuột: phóng to/thu nhỏ</div>
+<div id="note">Hình minh hoạ · chiều cao tầng là số tạm</div>
+
+<nav id="views" aria-label="Góc nhìn">
+  <button data-v="tong">Toàn cảnh</button>
+  <button data-v="nam">Từ Nam</button>
+  <button data-v="dong">Từ Đông</button>
+  <button data-v="bac">Từ Bắc</button>
+  <button data-v="tay">Từ Tây</button>
+  <button data-v="tren">Trên cao</button>
+</nav>
+
+<div id="rot" aria-label="Xoay">
+  <button id="rl" title="Xoay trái">⟲</button>
+  <button id="orb" title="Tự xoay 360°">360°</button>
+  <button id="rr" title="Xoay phải">⟳</button>
+</div>
+
+<aside id="panel">
+  <div id="towers" role="tablist"></div>
+  <div class="info"><span id="tname">Chọn một toà</span><span id="tmeta"></span></div>
+  <div class="slider">
+    <button id="dn" aria-label="Xuống một tầng">−</button>
+    <input id="floor" type="range" min="1" max="35" value="1" disabled>
+    <button id="up" aria-label="Lên một tầng">+</button>
+  </div>
+  <div id="fmeta">Bấm vào toà trên bản đồ hoặc kéo thanh để chọn tầng</div>
+  <button id="planbtn" hidden>Xem mặt bằng tầng</button>
+  <button id="calbtn" class="link">Căn chỉnh vị trí</button>
+  <div id="cal" hidden>
+    <p>Nhìn ảnh vệ tinh/nền bản đồ rồi dịch cụm toà cho khớp.</p>
+    <div class="grid">
+      <button data-d="0,-1">↑ Bắc</button><button data-d="0,1">↓ Nam</button>
+      <button data-d="-1,0">← Tây</button><button data-d="1,0">→ Đông</button>
+      <button data-r="-1">⟲ xoay</button><button data-r="1">⟳ xoay</button>
+    </div>
+    <label>Bước <select id="step"><option>1</option><option selected>5</option><option>20</option></select> m</label>
+    <pre id="calout"></pre>
+    <button id="calreset" class="link">Về mặc định</button>
+  </div>
+</aside>
+
+<button id="bhbtn">☰ Bảng hàng</button>
+<aside id="bh" hidden>
+  <div class="bhtop"><b>Bảng hàng Le Parc Place</b><span id="bhcount"></span><button id="bhclose" aria-label="Đóng">×</button></div>
+  <div class="bhfilter">
+    <input id="bhq" type="search" placeholder="Tìm mã căn, view, hướng…">
+    <select id="bhs"><option value="">Mọi tình trạng</option><option value="con">Còn</option><option value="giu">Giữ chỗ</option><option value="ban">Đã bán</option><option value="none">Chưa cập nhật</option></select>
+    <select id="bht"><option value="">Cả 2 toà</option><option>C</option><option>D</option></select>
+  </div>
+  <div class="bhscroll"><table id="bhtable"><thead></thead><tbody></tbody></table></div>
+  <div id="bhdetail" hidden></div>
+</aside>
+
+<div id="plan" hidden>
+  <div class="pbar">
+    <button id="pdn" aria-label="Tầng dưới">◀</button><b id="ptitle"></b><button id="pup" aria-label="Tầng trên">▶</button>
+    <span class="sp"></span><button id="pclose" aria-label="Đóng">×</button>
+  </div>
+  <div class="pbody">
+    <div id="pwrap"><div id="pbox"><img id="pimg" alt="Mặt bằng tầng"><svg id="psvg"></svg></div><div id="legend"></div><p class="hint">Bấm vào một căn để xem layout · hình minh hoạ, số liệu có thể thay đổi</p></div>
+  <div id="card" hidden>
+      <div class="chead"><b id="ccode"></b><button id="cclose" aria-label="Đóng">×</button></div>
+      <div id="cinfo"></div>
+      <img id="cimg" alt="Layout căn hộ">
+      <button id="balc">Xem từ ban công (minh hoạ)</button>
+    </div>
+  </div>
+</div>
+
+<script src="vendor/maplibre-gl.js"></script>
+<script type="module" src="app.js?v=22"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "ghi_chu": "Lay tu bang hang Excel. LUU Y: slide 35 ghi A1=107,56 / A2=107,69, bang hang ghi nguoc lai (A1=107,69 / A2=107,56) - dang dung so cua bang hang, cho chu dau tu xac nhan.",
+  "D2": {"pn": "4PN + P. Phụ trợ", "dt": 255.59, "layout": "assets/layout/C-D2.jpg"},
+  "B1": {"pn": "3PN", "dt": 135.47, "layout": "assets/layout/C-B1.jpg"},
+  "B1 góc": {"pn": "3PN", "dt": 135.47, "layout": "assets/layout/C-B1c.jpg"},
+  "A1": {"pn": "2PN + P. Học", "dt": 107.69, "layout": "assets/layout/C-A1.jpg"},
+  "B2": {"pn": "3PN", "dt": 128.91, "layout": "assets/layout/D-B2.jpg"},
+  "D1": {"pn": "4PN + P. Phụ trợ", "dt": 238.36, "layout": "assets/layout/D-D1.jpg"},
+  "A2": {"pn": "2PN + P. Học", "dt": 107.56, "layout": "assets/layout/D-A2.jpg"}
+}

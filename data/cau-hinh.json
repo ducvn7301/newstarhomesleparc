@@ -1,0 +1,64 @@
+{
+  "du_an": "Le Parc Place",
+  "ghim": {
+    "lat": 20.9621621,
+    "lng": 105.7551216,
+    "ghi_chu": "Lay tu link Google Map nguoi dung gui; tam hop 4 toa dat tai day, can xac nhan tren ban do"
+  },
+  "xoay_them_do": 0,
+  "toa": {
+    "A": {
+      "so_tang": 35,
+      "so_can": 197
+    },
+    "B": {
+      "so_tang": 35,
+      "so_can": 272
+    },
+    "C": {
+      "so_tang": 32,
+      "so_can": 177
+    },
+    "D": {
+      "so_tang": 29,
+      "so_can": 156
+    }
+  },
+  "cao_tang_TAM": {
+    "ghi_chu": "SO TAM de xem truoc, CHUA PHAI so that. Sua khi chu dau tu cung cap.",
+    "tang_1": 5.0,
+    "tang_2_4": 3.6,
+    "tang_5": 4.5,
+    "tang_dien_hinh": 3.3
+  },
+  "toa_khoa": [
+    "A",
+    "B"
+  ],
+  "mat_bang_tang": {
+    "C": {
+      "tang": [
+        6,
+        29
+      ],
+      "bo_qua": [
+        15
+      ]
+    },
+    "D": {
+      "tang": [
+        6,
+        26
+      ],
+      "bo_qua": [
+        15
+      ]
+    }
+  },
+  "ghi_chu_toa_khoa": "Toa nao nam trong toa_khoa se bi khoa (khong cho bam). De mo toa A/B: xem HUONG-DAN.md muc 'Dua thong tin toa A, B'.",
+  "nguon_du_lieu": {
+    "google_sheet_csv": "",
+    "lam_moi_giay": 300,
+    "ghi_chu": "Dan link 'Publish to web' (dinh dang CSV) cua Google Sheet vao google_sheet_csv. De trong = dung data/bang-hang.json"
+  }
+}
