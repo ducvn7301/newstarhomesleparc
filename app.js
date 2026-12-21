@@ -31,8 +31,8 @@ async function napSheet() {
   const url = cfg.nguon_du_lieu && cfg.nguon_du_lieu.google_sheet_csv; if (!url) return false;
   try {
     const txt = await (await fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' })).text();
-    const R = parseCSV(txt); const H = R[0].map(bo_dau); const col = (...k) => H.findIndex(h => k.some(x => h.startsWith(x)));
-    const cC = col('ma can'), cT = col('tinh trang'), cN = col('gia niem yet'), cD = col('gia tttd'), cG = col('gia tt gian'), cTa = col('tang'), cL = col('loai'), cPn = col('so pn'), cV = col('view'), cH = col('huong'), cDt = col('thong thuy');
+    let R = parseCSV(txt); const hi = Math.max(0, R.findIndex(r => r.some(c => bo_dau(c).startsWith('ma can')))); R = R.slice(hi); const H = R[0].map(bo_dau); const col = (...k) => H.findIndex(h => k.some(x => h.startsWith(x)));
+    const cC = col('ma can'), cT = col('tinh trang'), cN = col('gia niem yet'), cD = col('gia tttd'), cG = col('gia tt gian'), cTa = col('tang'), cL = col('loai', 'truc'), cPn = col('so pn'), cV = col('view'), cH = col('huong'), cDt = col('thong thuy');
     if (cC < 0) throw new Error('Sheet thiếu cột "Mã căn"');
     let n = 0;
     for (const x of R.slice(1)) { const code = (x[cC] || '').trim(); if (!code) continue;

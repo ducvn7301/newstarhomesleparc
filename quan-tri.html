@@ -32,9 +32,9 @@ function chuan(u){u=u.trim();
  if(!/\/d\/e\//.test(u))throw Error('Đây là link sửa/chia sẻ thường, chưa phải link "Publish to web". Hãy làm bước Publish to web rồi chép link đó.');
  const x=new URL(u); x.pathname=x.pathname.replace(/\/pubhtml$/,'/pub'); x.searchParams.set('output','csv'); return x.toString()}
 async function thu(){const u=chuan($('#link').value);const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw Error('Không mở được link (mã '+r.status+'). Sheet đã Publish chưa?');
- const t=await r.text(), h=t.split('\n')[0].toLowerCase();
- if(!/m[ãa] c[ăa]n/.test(h))throw Error('Dòng đầu không có cột "Mã căn/Unit". Dòng đầu đọc được: '+h.slice(0,120));
- return {u,n:t.trim().split('\n').length-1}}
+ const t=await r.text(), h=t.slice(0,800).toLowerCase();
+ if(!/m[ãa] c[ăa]n/.test(h))throw Error('Không thấy cột "Mã căn/Unit" ở đầu sheet. Đọc được: '+h.slice(0,120));
+ return {u,n:(t.match(/PP\/T[A-D]\//g)||[]).length}}
 $('#kt').onclick=async()=>{try{const r=await thu();kq('Đọc được. Sheet có '+r.n+' dòng căn.',1)}catch(e){kq(e.message,0)}};
 $('#luu').onclick=async()=>{try{
  const r=await thu(),tk=$('#tk').value.trim(),repo=$('#repo').value.trim();if(!tk)throw Error('Chưa nhập khoá GitHub.');
