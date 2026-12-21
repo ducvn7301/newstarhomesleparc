@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Quản trị – Le Parc Place</title>
+<style>
+body{font:15px/1.5 system-ui,sans-serif;background:#f4f1ec;margin:0;padding:20px;color:#222}
+main{max-width:640px;margin:auto;background:#fff;border-radius:12px;padding:24px;box-shadow:0 2px 12px #0002}
+h1{font-size:20px;margin:0 0 4px;color:#5a1a1a}label{display:block;font-weight:600;margin:16px 0 4px}
+input{width:100%;box-sizing:border-box;padding:9px;border:1px solid #bbb;border-radius:6px;font-size:14px}
+button{margin-top:14px;margin-right:8px;padding:10px 18px;border:0;border-radius:8px;background:#5a1a1a;color:#fff;font-size:15px;cursor:pointer}
+button.p{background:#777}small{color:#666}#kq{margin-top:16px;padding:10px;border-radius:6px;white-space:pre-wrap;display:none}
+.ok{background:#e4f5ea}.loi{background:#fde8e8}ol{padding-left:20px}
+</style></head><body><main>
+<h1>Quản trị bảng hàng</h1><small>Trang này chỉ người có khoá GitHub của chủ repo mới lưu được. Người khác mở ra cũng không sửa được gì.</small>
+<label>1. Link Google Sheet đã "Publish to web" (định dạng CSV)</label>
+<input id="link" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv">
+<small>Google Sheets → File → Share → Publish to web → chọn sheet + "Comma-separated values (.csv)" → Publish → chép link. Ai sửa được sheet là người bạn cấp quyền Editor; người khác chỉ xem.</small>
+<label>2. Khoá GitHub (token)</label>
+<input id="tk" type="password" placeholder="github_pat_..." autocomplete="off">
+<small>Chỉ lưu trong trình duyệt máy này, không đưa vào file của trang. Cách tạo: GitHub → Settings → Developer settings → Fine-grained tokens → chỉ chọn repo này, quyền <b>Contents: Read and write</b>.</small>
+<label>Repo</label><input id="repo">
+<button id="kt" class="p">Kiểm tra link</button><button id="luu">Lưu và áp dụng</button>
+<div id="kq"></div>
+<p><small>Sau khi lưu, trang chủ cập nhật sau khoảng 1 phút (GitHub dựng lại), rồi tự đọc lại sheet mỗi 5 phút. Cột cần có: Mã căn/Unit, Tình trạng (Còn / Giữ chỗ / Đã bán), Giá niêm yết, Giá TTTĐ, Giá TT Giãn…</small></p>
+</main>
+<script>
+const $=s=>document.querySelector(s), kq=(t,ok)=>{const e=$('#kq');e.style.display='block';e.className=ok?'ok':'loi';e.textContent=t};
+const m=location.hostname.match(/^(.+)\.github\.io$/), seg=location.pathname.split('/')[1];
+$('#repo').value=localStorage.lpp_repo||(m&&seg?m[1]+'/'+seg:'');
+$('#tk').value=localStorage.lpp_tk||'';
+function chuan(u){u=u.trim();
+ if(!/^https:\/\/docs\.google\.com\/spreadsheets\//.test(u))throw Error('Đây không phải link Google Sheets.');
+ if(!/\/d\/e\//.test(u))throw Error('Đây là link sửa/chia sẻ thường, chưa phải link "Publish to web". Hãy làm bước Publish to web rồi chép link đó.');
+ const x=new URL(u); x.pathname=x.pathname.replace(/\/pubhtml$/,'/pub'); x.searchParams.set('output','csv'); return x.toString()}
+async function thu(){const u=chuan($('#link').value);const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw Error('Không mở được link (mã '+r.status+'). Sheet đã Publish chưa?');
+ const t=await r.text(), h=t.split('\n')[0].toLowerCase();
+ if(!/m[ãa] c[ăa]n/.test(h))throw Error('Dòng đầu không có cột "Mã căn/Unit". Dòng đầu đọc được: '+h.slice(0,120));
+ return {u,n:t.trim().split('\n').length-1}}
+$('#kt').onclick=async()=>{try{const r=await thu();kq('Đọc được. Sheet có '+r.n+' dòng căn.',1)}catch(e){kq(e.message,0)}};
+$('#luu').onclick=async()=>{try{
+ const r=await thu(),tk=$('#tk').value.trim(),repo=$('#repo').value.trim();if(!tk)throw Error('Chưa nhập khoá GitHub.');
+ const api='https://api.github.com/repos/'+repo+'/contents/data/cau-hinh.json',H={Authorization:'Bearer '+tk,Accept:'application/vnd.github+json'};
+ const g=await fetch(api,{headers:H});if(g.status==401||g.status==404)throw Error('GitHub từ chối (mã '+g.status+'). Kiểm tra khoá và tên repo.');
+ const f=await g.json(),cfg=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\n/g,'')),c=>c.charCodeAt(0))));
+ cfg.nguon_du_lieu=Object.assign(cfg.nguon_du_lieu||{},{google_sheet_csv:r.u});
+ const b=btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(cfg,null,2))));
+ const p=await fetch(api,{method:'PUT',headers:H,body:JSON.stringify({message:'Cập nhật link Google Sheet bảng hàng',content:b,sha:f.sha})});
+ if(!p.ok)throw Error('Không ghi được (mã '+p.status+'). Khoá cần quyền Contents: Read and write.');
+ localStorage.lpp_tk=tk;localStorage.lpp_repo=repo;kq('Đã lưu. Sheet có '+r.n+' dòng căn. Đợi ~1 phút rồi mở lại trang chủ (Ctrl+F5).',1)}catch(e){kq(e.message,0)}};
+</script></body></html>
