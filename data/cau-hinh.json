@@ -26,7 +26,7 @@
   },
   "cao_tang_TAM": {
     "ghi_chu": "SO TAM de xem truoc, CHUA PHAI so that. Sua khi chu dau tu cung cap.",
-    "tang_1": 5.0,
+    "tang_1": 5,
     "tang_2_4": 3.6,
     "tang_5": 4.5,
     "tang_dien_hinh": 3.3
@@ -57,7 +57,7 @@
   },
   "ghi_chu_toa_khoa": "Toa nao nam trong toa_khoa se bi khoa (khong cho bam). De mo toa A/B: xem HUONG-DAN.md muc 'Dua thong tin toa A, B'.",
   "nguon_du_lieu": {
-    "google_sheet_csv": "",
+    "google_sheet_csv": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQmV2Waqeuqo11CK0KUbuLg7lco-hJ1jbOnGMqajRJ_OBH9QoVIXYmPGU6JzzD1_gOaOOCatVwbwyVp/pub?gid=0&single=true&output=csv",
     "lam_moi_giay": 300,
     "ghi_chu": "Dan link 'Publish to web' (dinh dang CSV) cua Google Sheet vao google_sheet_csv. De trong = dung data/bang-hang.json"
   }
